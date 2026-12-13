@@ -18,6 +18,13 @@ Create MCP (Model Context Protocol) servers that enable LLMs to interact with ex
 
 Creating a high-quality MCP server involves four main phases:
 
+## House adaptation — how lugas works
+
+- Credentials never live in the server code, a repo, or chat: route secrets through Muse's registered connection / Secure Vault flow (see the custom-connector-setup skill) and reference them by connection name only.
+- Anti-lalai: a server is "done" only after it actually runs and at least one real tool call returns the expected shape — build success or clean types are not proof. Test the happy path and one error path before reporting.
+- Keep helpers and servers under `~/workspace/` with full paths in every saved command (skill and connector folders are not on PATH).
+- Report briefly in casual Indonesian: what the server exposes, what was live-tested, what is still untested.
+
 ### Phase 1: Deep Research and Planning
 
 #### 1.1 Understand Modern MCP Design
